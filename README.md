@@ -50,7 +50,7 @@ other layers needed. e.g.:
   BBLAYERS ?= " \
     /path/to/oe-core/meta \
     /path/to/meta-openembedded/meta-oe \
-    /path/to/layer/meta-security "
+    /path/to/layer/meta-security/meta-security"
 
 Optional Dynamic layer dependancy
 ======================================
