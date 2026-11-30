@@ -30,10 +30,10 @@ Dependencies
 
 This layer depends on:
 
-  URI: git://git.openembedded.org/openembedded-core
+  URI: https://git.openembedded.org/openembedded-core
   branch: [same one as checked out for this layer]
 
-  URI: git://git.openembedded.org/meta-openembedded/meta-oe
+  URI: https://git.openembedded.org/meta-openembedded
   branch: [same one as checked out for this layer]
 
 Adding the security layer to your build
@@ -55,11 +55,11 @@ other layers needed. e.g.:
 Optional Dynamic layer dependancy
 ======================================
 
-  URI: git://git.openembedded.org/meta-openembedded/meta-oe
+  URI: https://git.openembedded.org/meta-openembedded/meta-oe
 
-  URI: git://git.openembedded.org/meta-openembedded/meta-perl
+  URI: https://git.openembedded.org/meta-openembedded/meta-perl
 
-  URI: git://git.openembedded.org/meta-openembedded/meta-python
+  URI: https://git.openembedded.org/meta-openembedded/meta-python
 
   BBLAYERS += "/path/to/layer/meta-openembedded/meta-oe"
   BBLAYERS += "/path/to/layer/meta-openembedded/meta-perl"
