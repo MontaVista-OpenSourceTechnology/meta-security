@@ -24,6 +24,7 @@ SRC_URI = "https://github.com/SSSD/sssd/releases/download/${PV}/${BP}.tar.gz \
            file://fix-ldblibdir.patch \
            file://musl_fixup_v2.11.1.patch \
            file://CVE-2025-11561_v2.11.1.patch \
+           file://SSSDConfig.py-Support-running-on-FreeBSD.patch \
            "
 SRC_URI[sha256sum] = "80935c9f0cffde6e74b2751398c8677c90d31644d2474dade2d336c56ab76d35"
 

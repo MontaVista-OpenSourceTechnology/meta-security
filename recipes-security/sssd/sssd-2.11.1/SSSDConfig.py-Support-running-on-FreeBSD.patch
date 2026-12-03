@@ -1,0 +1,36 @@
+From 74d3adb084eb0082a506141e339564f7b647231a Mon Sep 17 00:00:00 2001
+From: Gleb Popov <6yearold@gmail.com>
+Date: Fri, 15 Aug 2025 21:52:25 +0300
+Subject: [PATCH] SSSDConfig.py: Support running on FreeBSD
+
+Reviewed-by: Alexey Tikhonov <atikhono@redhat.com>
+Reviewed-by: Iker Pedrosa <ipedrosa@redhat.com>
+---
+ src/config/SSSDConfig/__init__.py.in | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+Signed-off-by: Javier Campos <jcampos@mvista.com>
+
+Index: sssd-2.11.1/src/config/SSSDConfig/__init__.py.in
+===================================================================
+--- sssd-2.11.1.orig/src/config/SSSDConfig/__init__.py.in
++++ sssd-2.11.1/src/config/SSSDConfig/__init__.py.in
+@@ -1067,11 +1067,14 @@ class SSSDConfig(SSSDChangeConf):
+             of.write(output)
+         os.umask(old_umask)
+         service_user = ""
+-        ret = subprocess.run(["systemctl", "show", "sssd", "--value", "--property", "User"], capture_output=True, text=True)
+-        if ret.returncode == 0:
+-            service_user = ret.stdout.strip()
++        try:
++            ret = subprocess.run(["systemctl", "show", "sssd", "--value", "--property", "User"], capture_output=True, text=True)
++            if ret.returncode == 0:
++                service_user = ret.stdout.strip()
++        except Exception:
++            pass
+         if service_user == "":
+-            service_user = "root"
++            service_user = "wheel" if sys.platform.startswith('freebsd') else "root"
+         with suppress(PermissionError):
+             shutil.chown(outputfile, "root", service_user)
+ 
